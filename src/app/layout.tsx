@@ -39,11 +39,13 @@ export const metadata: Metadata = {
     siteName: "flodlol.dev",
     title: "Jonas | Portfolio",
     description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Hi, I'm Jonas" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Jonas | Portfolio",
     description,
+    images: ["/og.png"],
   },
   icons: {
     icon: [
