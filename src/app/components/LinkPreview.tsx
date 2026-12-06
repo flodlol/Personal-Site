@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import styles from "../../styles/pages/home.module.css";
+import styles from "../../styles/pages/site.module.css";
 
 type PreviewData = {
   ok: true;

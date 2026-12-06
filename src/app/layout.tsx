@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { Mona_Sans } from "next/font/google";
 import "../styles/globals.css";
+
+const text = Mona_Sans({
+  subsets: ["latin"],
+  variable: "--font-text",
+  display: "swap",
+});
 
 const GA_MEASUREMENT_ID = "G-9TSXZ3V92H";
 
 const description =
-  "Jonas Meuleman (flodlol) is an Industrial Engineering student, option Electromechanics, at KU Leuven, and the solo founder of Study-Track, a study tool with 10k+ users. He builds webapps and developer tools.";
+  "Jonas Meuleman (flodlol) is an Industrial Engineering student, option Electromechanics, at KU Leuven, and the solo founder of Study-Track, a study tool with 20k+ users. He builds webapps and developer tools.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://flodlol.dev"),
@@ -131,11 +138,13 @@ const personJsonLd = {
 
 export default function RootLayout({
   children,
+  drawer,
 }: Readonly<{
   children: React.ReactNode;
+  drawer: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={text.variable} suppressHydrationWarning>
       <body>
         <script
           type="application/ld+json"
@@ -176,6 +185,7 @@ export default function RootLayout({
           />
         )}
         {children}
+        {drawer}
       </body>
     </html>
   );

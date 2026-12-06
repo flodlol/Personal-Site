@@ -5,26 +5,80 @@
 }
 
 :root {
-  --paper: #080808;
-  --surface: #0d0d0e;
-  --surface-raised: #121214;
-  --ink: #f2f2f0;
-  --muted: #88888c;
-  --signal: #9dacff;
-  --line: rgba(255, 255, 255, 0.12);
+  /* flodlol.dev, see DESIGN.md */
+  --bg: #0b0b0b;
+  --panel: #141414;
+  --panel-2: #1a1a1a;
+  --ink: #ededec;
+  --soft: #a1a1a0;
+  --faint: #6b6b6a;
+  --rule: #1f1f1f;
+  --link: #ededec;
+  --mark: #ededec;
+
+  /* Names still read by the project window styles. */
+  --paper: var(--bg);
+  --surface: var(--panel);
+  --surface-raised: var(--panel-2);
+  --muted: var(--soft);
+  --signal: #ededec;
+  --line: rgba(255, 255, 255, 0.08);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 400ms;
+}
+
+
+/* One thin, quiet scrollbar for the page and every scroll area. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 1.5rem;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--paper);
+  background: var(--bg);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 button,
@@ -45,28 +99,18 @@ a {
 }
 
 ::selection {
-  color: #080808;
-  background: var(--signal);
+  color: var(--bg);
+  background: var(--ink);
 }
 
-::view-transition-group(project-detail) {
-  z-index: 1001;
-  animation-duration: 620ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-::view-transition-old(project-detail),
-::view-transition-new(project-detail) {
-  overflow: hidden;
-  mix-blend-mode: normal;
+:focus-visible {
+  outline: 1px solid var(--soft);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  ::view-transition-group(project-detail) {
-    animation-duration: 1ms;
   }
 }

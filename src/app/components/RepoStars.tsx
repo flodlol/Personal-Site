@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Star } from "@phosphor-icons/react";
-import styles from "../../styles/pages/home.module.css";
+import styles from "../../styles/pages/site.module.css";
+
+// Star counts only show once a repo has more than this many stars.
+const MIN_STARS_SHOWN = 10;
 
 function formatStars(stars: number) {
   return new Intl.NumberFormat("en-US").format(stars);
@@ -11,9 +14,12 @@ function formatStars(stars: number) {
 export default function RepoStars({
   repo,
   className,
+  wrapperClassName,
 }: {
   repo: string;
   className?: string;
+  /** Optional element around the badge, rendered only when the badge is. */
+  wrapperClassName?: string;
 }) {
   const [stars, setStars] = useState<number | null>(null);
 
@@ -49,15 +55,21 @@ export default function RepoStars({
     return () => controller.abort();
   }, [repo]);
 
-  return (
+  if (stars === null || stars <= MIN_STARS_SHOWN) return null;
+
+  const badge = (
     <span
       className={`${styles.repoStars}${className ? ` ${className}` : ""}`}
-      aria-label={
-        stars === null ? "Loading star count" : `${formatStars(stars)} stars`
-      }
+      aria-label={`${formatStars(stars)} stars`}
     >
       <Star size={12} weight="regular" aria-hidden="true" />
-      <span>{stars === null ? "—" : formatStars(stars)}</span>
+      <span>{formatStars(stars)}</span>
     </span>
+  );
+
+  return wrapperClassName ? (
+    <span className={wrapperClassName}>{badge}</span>
+  ) : (
+    badge
   );
 }

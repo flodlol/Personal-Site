@@ -1,0 +1,819 @@
+/* flodlol.dev: one quiet column. See DESIGN.md. */
+
+.page {
+  max-width: 600px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 112px 24px 56px;
+  /* The footer sits at the bottom even when the page is short. */
+  display: flex;
+  flex-direction: column;
+}
+
+.page > main {
+  flex: 1 0 auto;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.role {
+  color: var(--faint);
+}
+
+.time {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sections */
+
+.section {
+  margin-top: 64px;
+}
+
+.heading {
+  margin-bottom: 20px;
+  color: var(--faint);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.about {
+  color: var(--soft);
+  line-height: 1.7;
+}
+
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--duration-fast) ease;
+}
+
+.link:hover {
+  text-decoration-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Project list */
+
+.rows {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  transition: opacity var(--duration-base) ease;
+}
+
+/* Hovering one project quiets the others. */
+.rows:hover .row:not(:hover) {
+  opacity: 0.4;
+}
+
+/* One line per project: name, then what it is. Hover unfolds the full line. */
+.rowMain {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 0;
+  color: inherit;
+}
+
+.rowTitle {
+  flex-shrink: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.rowNote {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--faint);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transition: color var(--duration-base) ease;
+}
+
+.row:hover .rowNote {
+  color: var(--soft);
+}
+
+/* Full description, shown under the row on hover. */
+.row {
+  position: relative;
+}
+
+.rowTip {
+  position: absolute;
+  top: calc(100% - 2px);
+  /* As wide as the row, text lined up with the row's own text. */
+  left: -12px;
+  right: -12px;
+  z-index: 5;
+  display: block;
+  padding: 12px;
+  color: var(--soft);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.45);
+  font-size: 13.5px;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transform: translateY(-4px);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.rowTip strong {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.rowTipFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12.5px;
+}
+
+.rowTipStack {
+  min-width: 0;
+  color: var(--faint);
+}
+
+.rowTipMore {
+  flex-shrink: 0;
+  color: var(--soft);
+  transition: color var(--duration-fast) ease;
+}
+
+.rowTip:hover .rowTipMore {
+  color: var(--ink);
+}
+
+.row:hover .rowTip,
+.rowMain:focus-visible + .rowTip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 250ms;
+}
+
+@media (hover: none) {
+  .rowTip {
+    display: none;
+  }
+}
+
+.rowMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 6px;
+  color: var(--faint);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.rowYear {
+  font-variant-numeric: tabular-nums;
+}
+
+.rowStars,
+.rowMeta .rowStars {
+  display: inline;
+  color: var(--faint);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rowStars svg {
+  width: 12px;
+  height: 12px;
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+
+/* "★ 87 · 2026" */
+.rowMeta .rowStars::after {
+  content: "·";
+  margin-left: 8px;
+}
+
+/* History */
+
+.list {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.historyItem {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.historyWhen {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.historyNote {
+  color: var(--soft);
+}
+
+/* Contact */
+
+.contactText {
+  color: var(--soft);
+  line-height: 1.6;
+}
+
+.copyHandle {
+  position: relative;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  cursor: copy;
+}
+
+.copyValue {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+}
+
+.copyHint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  color: var(--faint);
+  font-size: 12px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 96px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.footerLink {
+  color: var(--faint);
+  transition: color var(--duration-fast) ease;
+}
+
+.footerLink:hover {
+  color: var(--ink);
+}
+
+/* Page entrance: each block rises in, one after another. */
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 700ms var(--ease-out) backwards;
+  }
+
+  main > .enter:nth-child(1) { animation-delay: 60ms; }
+  main > .enter:nth-child(2) { animation-delay: 120ms; }
+  main > .enter:nth-child(3) { animation-delay: 180ms; }
+  main > .enter:nth-child(4) { animation-delay: 240ms; }
+  main > .enter:nth-child(5) { animation-delay: 300ms; }
+  .footer.enter { animation-delay: 360ms; }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+}
+
+@media (max-width: 560px) {
+  .rowMain {
+    display: grid;
+    gap: 2px;
+  }
+
+  .page {
+    padding-top: 64px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .rowMeta {
+    padding: 0 0 6px;
+  }
+
+  .historyItem {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .rowNote,
+  .rowTip,
+  .disclosurePanel,
+  .disclosureMark,
+  .linkPreviewCard,
+  .link {
+    transition: none;
+  }
+}
+
+/* Signature, as on the Study-Track about page. */
+.signature {
+  display: block;
+  width: 150px;
+  aspect-ratio: 520 / 175;
+  margin-top: 20px;
+  background: var(--soft);
+  -webkit-mask: url("/signature.png") no-repeat left center / contain;
+  mask: url("/signature.png") no-repeat left center / contain;
+}
+
+/* "Other things" fold-out */
+.disclosure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.disclosure:hover {
+  color: var(--soft);
+}
+
+.disclosureMark {
+  display: inline-block;
+  transition: transform 300ms var(--ease-out);
+}
+
+.disclosure[aria-expanded="true"] .disclosureMark {
+  transform: rotate(45deg);
+}
+
+.disclosurePanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 380ms var(--ease-out),
+    opacity 260ms ease;
+}
+
+.disclosurePanel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.disclosureInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Clipped only while it folds open; once open, hover cards can reach past it. */
+.disclosurePanel[data-open="true"] .disclosureInner {
+  animation: disclosureOpen 380ms step-end forwards;
+}
+
+@keyframes disclosureOpen {
+  from {
+    overflow: hidden;
+  }
+  to {
+    overflow: visible;
+  }
+}
+
+/* Contact buttons that read like links. */
+.inlineButton {
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color var(--duration-fast) ease;
+}
+
+.inlineButton:hover {
+  text-decoration-color: rgba(255, 255, 255, 0.7);
+}
+
+.contactText + .contactText {
+  margin-top: 2px;
+}
+
+/* GitHub stars (only shown above 10). */
+.repoStars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Link preview card on hover. */
+.linkPreview {
+  position: relative;
+  display: inline;
+}
+
+.linkPreviewAnchor {
+  cursor: pointer;
+}
+
+.linkPreviewCard {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 40;
+  width: min(300px, calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-out),
+    visibility var(--duration-base) ease;
+  pointer-events: none;
+}
+
+.linkPreviewCardOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.linkPreviewMedia {
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.linkPreviewMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.linkPreviewBody {
+  min-width: 0;
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.linkPreviewTitle {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.linkPreviewDescription {
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.linkPreviewMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+.linkPreviewFavicon {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+/* Project pages */
+
+.back {
+  color: var(--faint);
+  transition: color var(--duration-fast) ease;
+}
+
+.back:hover {
+  color: var(--ink);
+}
+
+.projectTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.projectLogo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.projectTitle {
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.projectLead {
+  margin-top: 12px;
+  color: var(--soft);
+  line-height: 1.7;
+}
+
+.projectFacts {
+  margin-top: 28px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.projectFacts > div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+
+.projectFacts dt {
+  color: var(--faint);
+}
+
+.projectFacts dd {
+  color: var(--soft);
+}
+
+.projectLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.story {
+  margin-top: 56px;
+  display: grid;
+  gap: 20px;
+}
+
+.storyText {
+  color: var(--soft);
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.code {
+  padding: 1px 5px;
+  color: var(--ink);
+  background: var(--panel-2);
+  border-radius: 4px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+}
+
+.figure {
+  margin: 12px 0;
+}
+
+.figure a {
+  display: block;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+.caption {
+  display: block;
+  margin-top: 8px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.reels {
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 560px) {
+  .reels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projectFacts > div {
+    grid-template-columns: 84px minmax(0, 1fr);
+  }
+}
+
+/* Project drawer */
+
+.drawerRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.drawerScrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  animation: scrimIn 300ms ease both;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(620px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  outline: none;
+  animation: drawerIn 420ms var(--ease-out) both;
+}
+
+.drawerRoot[data-closing="true"] .drawerScrim {
+  animation: scrimOut 260ms ease both;
+}
+
+.drawerRoot[data-closing="true"] .drawer {
+  animation: drawerOut 260ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.drawerBar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 18px 24px 0;
+}
+
+.drawerClose {
+  padding: 4px 0;
+  color: var(--faint);
+  background: none;
+  border: 0;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.drawerClose:hover {
+  color: var(--ink);
+}
+
+.drawerBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 40px 64px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+}
+
+.drawerBody > .section:first-child {
+  margin-top: 8px;
+}
+
+.drawerBody .enter {
+  animation: none;
+}
+
+@keyframes drawerIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes drawerOut {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes scrimIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scrimOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .drawerBody {
+    padding: 8px 20px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer,
+  .drawerScrim,
+  .drawerRoot[data-closing="true"] .drawer,
+  .drawerRoot[data-closing="true"] .drawerScrim {
+    animation: none;
+  }
+}

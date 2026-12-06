@@ -43,6 +43,9 @@ export type Project = {
   title: string;
   period?: string;
   stack?: string | string[];
+  /** Plain "what it is" line for the homepage list. */
+  summary: string;
+  /** Personal one-liner, used as the lead in the drawer. */
   description: string;
   link?: ProjectLink;
   links?: ProjectLink[];
@@ -75,10 +78,11 @@ export const currentProjects: Project[] = [
     title: "Study-Track",
     period: "October 2025 - Now",
     stack: ["React (Vite)", "Firebase", "Stripe"],
+    summary: "A study planner and tracker for students, used by over 20k people.",
     description:
-      "Solo founder of Study-Track, now past 10k users, and a side project that turned into a real business. Product, engineering, support, and marketing are all me.",
+      "Solo founder of Study-Track, now past 20k users, and a side project that turned into a real business. Product, engineering, support, and marketing are all me.",
     featured: true,
-    badge: "Solo founder · 10k+ users",
+    badge: "Solo founder · 20k+ users",
     highlights: ["Product", "Engineering", "Support", "Marketing"],
     featuredImage: {
       src: "/study-track/og-home.png",
@@ -113,7 +117,7 @@ export const currentProjects: Project[] = [
         },
         {
           type: "paragraph",
-          text: "There is no team hiding behind it. I do the product, design, frontend, backend, customer support, marketing, and the decisions, and occasionally break all of it at once. It is live, past 10k users now, and I still change my mind about parts of it every week.",
+          text: "There is no team hiding behind it. I do the product, design, frontend, backend, customer support, marketing, and the decisions, and occasionally break all of it at once. It is live, past 20k users now, and I still change my mind about parts of it every week.",
         },
       ],
     },
@@ -125,6 +129,7 @@ export const pastProjects: Project[] = [
     title: "Tagbridge",
     period: "December 2026",
     stack: ["C++", "Swift", "Win32 / COM"],
+    summary: "Finder tags and folder colors in Windows Explorer, synced with a Mac through OneDrive.",
     description:
       "My Finder tags and folder colors did not exist on Windows, so I taught Explorer to show them and let OneDrive sync the rest.",
     links: [
@@ -165,6 +170,7 @@ export const pastProjects: Project[] = [
     title: "Tallyho",
     period: "November 2026 - December 2026",
     stack: ["Rust", "Tauri", "JavaScript"],
+    summary: "A desktop app that shows usage, costs and reset times across your AI coding accounts.",
     description:
       "I had too many AI coding accounts and no idea which one still had room, so I built one place that keeps the tally.",
     links: [
@@ -205,6 +211,7 @@ export const pastProjects: Project[] = [
     title: "Cuelog",
     period: "November 2026 - December 2026",
     stack: ["Python", "PySide6", "SQLite"],
+    summary: "A Windows app that scrobbles every track of a DJ set to Last.fm.",
     description:
       "Most of what I listen to is DJ sets, and Last.fm saw none of it. Cuelog scrobbles every song in the mix instead.",
     links: [
@@ -245,6 +252,7 @@ export const pastProjects: Project[] = [
     title: "Hand-Outs",
     period: "February 2026 - November 2026",
     stack: ["Next.js", "TypeScript", "PDF.js"],
+    summary: "Turns lecture slides into printable handouts with room for notes.",
     description:
       "I got annoyed with lecture slides being awful for handwritten notes, so I built a way to drop in a PDF and get something you can actually use.",
     links: [
@@ -279,6 +287,7 @@ export const pastProjects: Project[] = [
     title: "Statics NVM",
     period: "July 2026 - August 2026",
     stack: ["Next.js", "TypeScript", "KaTeX"],
+    summary: "An interactive solver for N, V and M diagrams, with the worked steps underneath.",
     description:
       "I genuinely did not understand NVM diagrams, so I built the tool that explains them the way I needed to hear it.",
     link: {
@@ -335,6 +344,7 @@ export const pastProjects: Project[] = [
       "Shipping flow",
       "Admin dashboard",
     ],
+    summary: "A small web shop for my sister's 3D prints.",
     description:
       "A small site for my sister's 3D printing hobby, made so her prints have a proper little home online.",
     link: {
@@ -378,6 +388,7 @@ export const pastProjects: Project[] = [
     title: "Tag-Timeline",
     period: "December 2024 - February 2025",
     stack: ["React (Next.js)", "Firebase"],
+    summary: "A timeline of TNT Tag's history: updates, guilds, creators and rivalries.",
     description:
       "I tried to put years of TNT Tag history in one place. The code was fun. Verifying years of lore was not.",
     links: [
@@ -429,6 +440,7 @@ export const smallerPythonProjects: Project[] = [
     title: "Reel-Generator",
     period: "August 2024",
     stack: "Python",
+    summary: "A Python script that makes random social media reels from images, quotes and sounds.",
     description:
       "A Python script to get rich of social media (real).",
     link: {
@@ -495,6 +507,7 @@ export const smallerPythonProjects: Project[] = [
     title: "Username Availability Checker",
     period: "February 2026",
     stack: "Python 3.8+",
+    summary: "A Python script that checks whether a username is still free across a lot of sites.",
     description:
       "Checks a username across the internet so I do not have to open ten tabs every time I name something.",
     link: {
@@ -522,3 +535,13 @@ export const smallerPythonProjects: Project[] = [
     },
   },
 ];
+
+export const allProjects: Project[] = [
+  ...currentProjects,
+  ...pastProjects,
+  ...smallerPythonProjects,
+];
+
+export function findProject(id: string) {
+  return allProjects.find((project) => project.id === id);
+}

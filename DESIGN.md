@@ -1,81 +1,65 @@
-# flodlol.dev — Design System & Site Architecture
+# flodlol.dev design
 
-This document details everything about **flodlol.dev** (Jonas Meuleman's personal portfolio website), including its purpose, technology stack, visual design system, file structure, and implementation details.
+<!--
+THESIS: One quiet column, like a hobbyist's notebook page: name, a few honest
+sentences, a signature, the things he made. Refuses hero banners, cards,
+glass, gradients and big headings.
+OWN-WORLD: Near-black page, off-white text in three greys, Mona Sans, no
+boxes. The hand-drawn signature is the only ornament.
+FORM: "Quiet & spacious" (chosen by the user after two rejected directions).
+-->
 
----
+## Rules
 
-## 1. Project Overview
-- **Owner**: Jonas Meuleman (known online as **flodlol**).
-- **Background**: Industrial Engineering student at KU Leuven building webapps, developer tooling, and productivity software.
-- **Site Goal**: Personal portfolio showcasing selected active work (Study-Track), past projects (Tagbridge, Tallyho, Cuelog, Hand-Outs, Statics NVM, Clowbie, Tag-Timeline), smaller Python tools, and a timeline of growth by building software.
-- **URL**: [https://flodlol.dev](https://flodlol.dev)
+- One column, 600px max, left-aligned text, generous vertical space (64px
+  between sections, 96px before the footer).
+- No cards, borders, shadows, gradients, glows or icons in the lists. Text and
+  space do the work. A project's logo appears only on its own page.
+- Headings are the same size as body text, in the faint grey. Nothing is
+  bigger than 15px except a project page title (22px).
+- Clicking a project opens a right-hand drawer (620px, same type and color)
+  with title, one-line lead, when / made with / links, then the story with
+  screenshots. The URL becomes /projects/<id>; Esc, Close, clicking outside
+  or Back closes it. Opening that URL directly shows the same content as a
+  full page (intercepting route in app/@drawer).
+- Links: off-white with a faint underline that firms up on hover.
+- Main projects get a one-line story; minor ones get only a name and year.
+- Stars show only above 10 (RepoStars).
 
----
+## Color
 
-## 2. Tech Stack & Dependencies
-- **Framework**: Next.js 16 (App Router)
-- **Library**: React 19, TypeScript 5
-- **Icons**: `@phosphor-icons/react` + Custom inline SVGs (`SkillLogo.tsx`)
-- **Styling**: CSS Modules (`home.module.css`) + Global CSS variables (`globals.css`)
-- **OG & Analytics**: Dynamic OpenGraph images (`next/og`) & Google Analytics (`G-9TSXZ3V92H`)
-- **Custom Scripts**: `scripts/patch-next-css-hmr.mjs` for HMR stability in Next 16
+| Token | Value | Role |
+| --- | --- | --- |
+| `--bg` | `#0b0b0b` | Page |
+| `--panel` | `#141414` | Popup and preview surfaces |
+| `--ink` | `#ededec` | Names, links |
+| `--soft` | `#a1a1a0` | Body text, signature |
+| `--faint` | `#6b6b6a` | Headings, years, notes |
 
----
+## Type
 
-## 3. Visual Design System
+**Mona Sans** (GitHub's open-source face, `--font-text`) for everything.
+15px body, weights 400 and 500 only. Years use tabular numbers.
 
-### Color Palette (Tokens in `src/styles/globals.css`)
-| Token | Hex / Value | Role |
-| :--- | :--- | :--- |
-| `--paper` | `#080808` | Primary dark background |
-| `--surface` | `#0d0d0e` | Card & section container surface |
-| `--surface-raised` | `#121214` | Modal & elevated element background |
-| `--ink` | `#f2f2f0` | High-contrast text & titles |
-| `--muted` | `#88888c` | Subtitles, dates, meta info |
-| `--signal` | `#9dacff` | Soft periwinkle accent color |
-| `--line` | `rgba(255, 255, 255, 0.12)` | Subtle glass borders & dividers |
+## Motion
 
-### Glassmorphism & Atmospheric Effects
-- **Aurora Light Streaks**: Created via `::before` & `::after` fixed pseudo-elements with `linear-gradient(116deg, ...)`, `filter: blur(44px) saturate(145%)`, and `mix-blend-mode: screen`.
-- **Glass Containers**: Styled with backdrop blur (`backdrop-filter: blur(52px)`), 1px semi-transparent borders, and multi-stop diagonal linear-gradients (`linear-gradient(108deg, ...)`).
-- **Transitions**: Smooth 160ms - 240ms hover states with subtle Y-axis elevation (`translateY(-2px)`).
+- Page blocks rise in once on load (8px, 700ms, staggered 60ms).
+- Every project is one line: name, a plain "what it is" summary (cut off
+  with an ellipsis), stars and years. Hovering dims the others to 40% and,
+  after a short delay, shows a small tooltip with the full summary and stack.
+- "Other things" is folded away behind its heading (+ turns into ×).
+- The drawer slides in from the right (420ms) over a dimmed page and slides
+  out faster (260ms).
+- KU Leuven and Study-Track links show a preview card on hover or focus.
+- Everything respects `prefers-reduced-motion`.
 
----
+## Signature
 
-## 4. Architecture & Content Schema
+`public/signature.png` (from the Study-Track about page), drawn through a CSS
+mask in `--soft`, 150px wide, under the intro.
 
-```
-src/
-├── app/
-│   ├── api/github/stars/route.ts   # GitHub stargazers count proxy endpoint with 1h cache
-│   ├── components/                 # UI Components
-│   │   ├── BrowserWindow.tsx        # Styled simulated browser window frame
-│   │   ├── ContactSection.tsx       # Email, Discord copy, social links
-│   │   ├── GithubStarsButton.tsx    # Live stargazer badge fetching from API
-│   │   ├── HeroTimeline.tsx         # Chronological vertical timeline
-│   │   ├── ModalCarousel.tsx        # Touch & arrow screenshot gallery carousel
-│   │   ├── PastProjectsSection.tsx  # Past projects & collapsible Python tools
-│   │   ├── ProjectCards.tsx         # Card list + View Transition detail modal + Lightbox
-│   │   ├── ProjectsSection.tsx      # Current active work section
-│   │   ├── SkillLogo.tsx            # Custom SVG logos for technologies
-│   │   └── TypingName.tsx           # Animated typewriter effect ("Jonas" / "flodlol")
-│   ├── content/                    # Data Source of Truth (Typed TypeScript)
-│   │   ├── projects.ts              # Projects data (cards, stack, modal blocks)
-│   │   ├── skill-timeline.ts        # Historical timeline nodes
-│   │   └── skills.ts                # Hero skills list
-│   ├── layout.tsx                   # Metadata, SEO JSON-LD schema, GA script
-│   ├── opengraph-image.tsx          # Dynamic OG image generator mirroring hero design
-│   ├── page.tsx                     # Main single-page portfolio layout
-│   ├── robots.ts & sitemap.ts       # SEO indexing rules
-└── styles/
-    ├── globals.css                  # Color variables, resets, selection & view-transitions
-    └── pages/home.module.css        # Responsive CSS module for main page & components
-```
+## Contact
 
----
-
-## 5. Maintenance & Design Rules for Future Work
-1. **No Tailwind CSS**: Keep all styles in CSS Modules (`home.module.css` or scoped module files).
-2. **Content First**: Place project descriptions, links, logos, and screenshots in `src/app/content/projects.ts` rather than hardcoding in components.
-3. **Preserve Micro-interactions**: Ensure all interactive elements feature hover states, keyboard accessibility, and respect `prefers-reduced-motion`.
-4. **Follow Icon Conventions**: Use Phosphor Icons (`weight="regular"`) or SVG stroke icons consistent with `SkillLogo.tsx`.
+The email address and Discord handle are never in the HTML or JS as plain
+text: they are stored reversed and assembled only when someone clicks
+"email" or "copy my handle".
