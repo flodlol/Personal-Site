@@ -69,6 +69,8 @@ export type Project = {
     height: number;
     url?: string;
   };
+  /** The site's link preview image, shown in the hover card. */
+  ogImage?: { src: string; alt: string };
   modal?: ProjectModal;
 };
 
@@ -92,6 +94,7 @@ export const currentProjects: Project[] = [
       url: "study-track.app",
     },
     link: { href: "https://study-track.app", label: "Study-Track" },
+    ogImage: { src: "/study-track/og-home.png", alt: "Study-Track link preview" },
     logo: {
       src: "/study-track/study-track-logo.png",
       alt: "Study-Track logo",
@@ -109,7 +112,7 @@ export const currentProjects: Project[] = [
           src: "/study-track/home-page.png",
           alt: "Study-Track homepage",
           width: 2940,
-          height: 1583,
+          height: 1584,
           browser: {
             title: "Study-Track",
             url: "study-track.app",
@@ -263,6 +266,7 @@ export const pastProjects: Project[] = [
       },
     ],
     repo: "flodlol/PDF-Slides-to-Handouts-Converter",
+    ogImage: { src: "/hand-outs/og.png", alt: "Hand-Outs link preview" },
     logo: {
       src: "/hand-outs/hand-outs-logo.png",
       alt: "Hand-Outs logo",

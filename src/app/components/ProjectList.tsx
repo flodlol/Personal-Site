@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import site from "../../styles/pages/site.module.css";
 import type { Project } from "../content/projects";
@@ -29,6 +30,16 @@ export default function ProjectList({ projects }: { projects: Project[] }) {
             aria-hidden="true"
             tabIndex={-1}
           >
+            {project.ogImage ? (
+              <Image
+                className={site.rowTipImage}
+                src={project.ogImage.src}
+                alt=""
+                width={1200}
+                height={630}
+                sizes="560px"
+              />
+            ) : null}
             <strong>{project.title}</strong>
             {project.description || project.summary}
             <span className={site.rowTipFoot}>

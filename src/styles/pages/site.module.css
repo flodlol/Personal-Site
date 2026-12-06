@@ -154,6 +154,14 @@
     transform 220ms var(--ease-out);
 }
 
+.rowTipImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border: 1px solid var(--rule);
+}
+
 .rowTip strong {
   display: block;
   margin-bottom: 2px;

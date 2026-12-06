@@ -8,7 +8,8 @@
     "build:turbo": "next build --turbo",
     "start": "next start -H 127.0.0.1",
     "lint": "eslint",
-    "postinstall": "node scripts/patch-next-css-hmr.mjs"
+    "postinstall": "node scripts/patch-next-css-hmr.mjs",
+    "prebuild": "node scripts/capture-previews.mjs"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
@@ -22,6 +23,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "puppeteer": "^26.0.0",
     "typescript": "^5"
   }
 }
