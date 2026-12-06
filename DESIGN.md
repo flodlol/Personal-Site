@@ -7,7 +7,7 @@ This document details everything about **flodlol.dev** (Jonas Meuleman's persona
 ## 1. Project Overview
 - **Owner**: Jonas Meuleman (known online as **flodlol**).
 - **Background**: Industrial Engineering student at KU Leuven building webapps, developer tooling, and productivity software.
-- **Site Goal**: Personal portfolio showcasing selected active work (e.g., Study-Track, Hand-Outs), past projects (Statics NVM, Clowbie, Tag-Timeline), smaller Python tools, and a timeline of growth by building software.
+- **Site Goal**: Personal portfolio showcasing selected active work (Study-Track), past projects (Tagbridge, Tallyho, Cuelog, Hand-Outs, Statics NVM, Clowbie, Tag-Timeline), smaller Python tools, and a timeline of growth by building software.
 - **URL**: [https://flodlol.dev](https://flodlol.dev)
 
 ---

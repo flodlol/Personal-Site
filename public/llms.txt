@@ -16,6 +16,9 @@ Jonas is an Industrial Engineering student at KU Leuven and a software developer
 - [Study-Track](https://study-track.app): a study tracking and academic planning application.
 - [Hand-Outs](https://hand-outs.com): a tool that turns lecture-slide PDFs into printable handouts.
 - [Statics NVM](https://sterkteleer.flodlol.dev): an educational statics solver with worked N, V, and M diagrams.
+- [Tagbridge](https://github.com/flodlol/Tagbridge): Finder-style tags and folder colors for Windows Explorer, synced with macOS through OneDrive.
+- [Tallyho](https://github.com/flodlol/Tallyho): a local-first token, cost and limit tracker for AI coding tools.
+- [Cuelog](https://github.com/flodlol/Cuelog): a Windows app that scrobbles SoundCloud DJ sets to Last.fm track by track.
 
 ## Source
 

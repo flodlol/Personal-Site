@@ -118,21 +118,143 @@ export const currentProjects: Project[] = [
       ],
     },
   },
+];
+export const pastProjects: Project[] = [
+  {
+    id: "tagbridge",
+    title: "Tagbridge",
+    period: "December 2026",
+    stack: ["C++", "Swift", "Win32 / COM"],
+    description:
+      "My Finder tags and folder colors did not exist on Windows, so I taught Explorer to show them and let OneDrive sync the rest.",
+    links: [
+      {
+        href: "https://github.com/flodlol/Tagbridge",
+        label: "GitHub",
+      },
+    ],
+    repo: "flodlol/Tagbridge",
+    logo: {
+      src: "/tagbridge/tagbridge-logo.png",
+      alt: "Tagbridge logo",
+      width: 1024,
+      height: 1024,
+    },
+    modal: {
+      content: [
+        {
+          type: "paragraph",
+          text: "I use a Mac and a Windows PC, with everything in OneDrive. On the Mac my files have colored tags and my folders have colors and symbols. On Windows none of that existed, so every time I switched computers my nicely organized files turned back into plain yellow folders.",
+        },
+        {
+          type: "image",
+          src: "/tagbridge/tag-dots.png",
+          alt: "Finder-style colored tag dots next to file names in Windows File Explorer",
+          width: 1100,
+          height: 250,
+        },
+        {
+          type: "paragraph",
+          text: "Tagbridge adds Finder-style tags, tag dots and folder colors to Explorer, and keeps them in sync with the Mac through the OneDrive I already use. No server and no account: each device writes one small file, so OneDrive never has to merge anything. Explorer has no API for drawing dots next to file names, so I ended up hooking the function it uses to draw them, which is about as fun as it sounds.",
+        },
+      ],
+    },
+  },
+  {
+    id: "tallyho",
+    title: "Tallyho",
+    period: "November 2026 - December 2026",
+    stack: ["Rust", "Tauri", "JavaScript"],
+    description:
+      "I had too many AI coding accounts and no idea which one still had room, so I built one place that keeps the tally.",
+    links: [
+      {
+        href: "https://github.com/flodlol/Tallyho",
+        label: "GitHub",
+      },
+    ],
+    repo: "flodlol/Tallyho",
+    logo: {
+      src: "/tallyho/tallyho-logo.png",
+      alt: "Tallyho logo",
+      width: 512,
+      height: 512,
+    },
+    modal: {
+      content: [
+        {
+          type: "paragraph",
+          text: "Between Claude Code, Codex, Gemini and Copilot, and a few accounts on some of them, I never knew where I stood. Each tool shows its own numbers somewhere different, for one account at a time, and none of them tell you when your limit comes back.",
+        },
+        {
+          type: "image",
+          src: "/tallyho/overview.png",
+          alt: "Tallyho overview with token usage per day and upcoming limit resets",
+          width: 2000,
+          height: 1230,
+        },
+        {
+          type: "paragraph",
+          text: "Tallyho reads the logs that are already on my computer and turns them into one overview: tokens, costs, projects, and a countdown to every reset. It is a small Tauri app with a tray icon and widgets for Windows and macOS. Everything stays local, so no accounts, no uploads, and no tracking.",
+        },
+      ],
+    },
+  },
+  {
+    id: "cuelog",
+    title: "Cuelog",
+    period: "November 2026 - December 2026",
+    stack: ["Python", "PySide6", "SQLite"],
+    description:
+      "Most of what I listen to is DJ sets, and Last.fm saw none of it. Cuelog scrobbles every song in the mix instead.",
+    links: [
+      {
+        href: "https://github.com/flodlol/Cuelog",
+        label: "GitHub",
+      },
+    ],
+    repo: "flodlol/Cuelog",
+    logo: {
+      src: "/cuelog/cuelog-logo.png",
+      alt: "Cuelog logo",
+      width: 512,
+      height: 512,
+    },
+    modal: {
+      content: [
+        {
+          type: "paragraph",
+          text: "A lot of what I listen to is DJ sets on SoundCloud, and none of it showed up on Last.fm. Scrobblers log a two-hour mix as one track, if they log it at all, so my stats were missing the music I actually listen to most.",
+        },
+        {
+          type: "image",
+          src: "/cuelog/home.png",
+          alt: "Cuelog home page with scrobbles per day, top artists and recent scrobbles",
+          width: 2000,
+          height: 1088,
+        },
+        {
+          type: "paragraph",
+          text: "Cuelog is a Windows app that knows the tracklist of a set, notices when it is playing, and scrobbles each song as it comes on. It also became a full Last.fm stats dashboard along the way, because once the data was there I obviously had to make charts out of it.",
+        },
+      ],
+    },
+  },
   {
     id: "hand-outs",
     title: "Hand-Outs",
-    period: "February 2026 - Now",
+    period: "February 2026 - November 2026",
     stack: ["Next.js", "TypeScript", "PDF.js"],
     description:
       "I got annoyed with lecture slides being awful for handwritten notes, so I built a way to drop in a PDF and get something you can actually use.",
     links: [
       { href: "https://hand-outs.com", label: "Hand-Outs" },
       {
-        href: "https://github.com/flodlol/PDF-Slides-to-Hand-Outs",
+        href: "https://github.com/flodlol/PDF-Slides-to-Handouts-Converter",
         label: "GitHub",
       },
     ],
-    repo: "flodlol/PDF-Slides-to-Hand-Outs",
+    repo: "flodlol/PDF-Slides-to-Handouts-Converter",
     logo: {
       src: "/hand-outs/hand-outs-logo.png",
       alt: "Hand-Outs logo",
@@ -152,8 +274,6 @@ export const currentProjects: Project[] = [
       ],
     },
   },
-];
-export const pastProjects: Project[] = [
   {
     id: "statics-nvm",
     title: "Statics NVM",

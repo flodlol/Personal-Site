@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "All projects | Jonas",
   description:
-    "Every project by Jonas Meuleman (flodlol): Study-Track, Hand-Outs, Statics NVM, Clowbie, Tag-Timeline and a few Python tools.",
+    "Every project by Jonas Meuleman (flodlol): Study-Track, Tagbridge, Tallyho, Cuelog, Hand-Outs, Statics NVM, Clowbie, Tag-Timeline and a few Python tools.",
 };
 
 export default function ProjectsPage() {
