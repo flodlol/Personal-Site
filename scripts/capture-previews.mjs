@@ -4,8 +4,14 @@
 import { execSync } from "node:child_process";
 import { writeFile } from "node:fs/promises";
 
+// `expect` is text the real page shows. Without it (a bot check, an error page),
+// the screenshot is thrown away and the committed image stays.
 const previews = [
-  { url: "https://study-track.app/", out: "public/study-track/home-page.png" },
+  {
+    url: "https://study-track.app/",
+    out: "public/study-track/home-page.png",
+    expect: "Start tracking",
+  },
 ];
 
 const WIDTH = 1470;
@@ -24,14 +30,17 @@ try {
   browser = await puppeteer.launch({
     headless: "shell",
     args: ["--no-sandbox", "--disable-setuid-sandbox"] });
-  for (const { url, out } of previews) {
+  for (const { url, out, expect } of previews) {
     try {
       const page = await browser.newPage();
       await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: 2 });
       await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
-      await page.goto(url, { waitUntil: "networkidle2", timeout: 45_000 });
+      const response = await page.goto(url, { waitUntil: "networkidle2", timeout: 45_000 });
+      if (!response?.ok()) throw new Error(`status ${response?.status()}`);
       // Let entrance animations and late images settle.
       await new Promise((resolve) => setTimeout(resolve, 2500));
+      const text = await page.evaluate(() => document.body.innerText);
+      if (!text.includes(expect)) throw new Error("the page did not look like the real site");
       const image = await page.screenshot({ type: "png" });
       await writeFile(out, image);
       console.log(`[previews] ${url} -> ${out}`);
